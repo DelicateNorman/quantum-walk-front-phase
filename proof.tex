@@ -1,0 +1,246 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\renewcommand{\sfdefault}{cmss}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Optimal distant transfer in a quantum walk},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\fontfamily{cmss}\selectfont\small\color{green}STATISTICAL MECHANICS \quad / \quad QUANTUM TRANSPORT}
+\fancyhead[R]{\fontfamily{cmss}\selectfont\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\fontfamily{cmss}\selectfont\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\begin{document}
+{\huge\bfseries\color{ink}Optimal distant transfer in a quantum walk\par}
+{\large\color{green}How precisely must the hopping phase be tuned?\par}
+Xinglang Zhang \quad Independent Researcher\hfill Zhiqing Cui \quad HKUST
+
+\subt{1 \quad Transfer to one remote site}
+Consider one particle on the infinite lattice $\Z$ with a translation-invariant Hermitian Hamiltonian hopping by one and two sites. Start at site zero. Absorb the evolution time and sign into two arbitrary complex amplitudes $z_1,z_2$. In the momentum representation the probability of arrival at a positive integer site $n$ is
+\[
+ P_n(z)=\left|\int_{-\pi}^{\pi}\e^{\ii(nk+p(k))}\frac{\dd k}{2\pi}\right|^2,
+ \qquad p(k)=\Rea(z_1\e^{\ii k}+z_2\e^{2\ii k}).
+\]
+Indeed the unit-time evolution in momentum is multiplication by $\e^{\ii p(k)}$. There are no bounds on the amplitudes. Write $P_n^*=\sup_{z_1,z_2}P_n(z)$. For nonzero hoppings define
+\[
+ \Delta(z)=|\cos(\arg z_2-2\arg z_1)|,
+\]
+and set it to zero if either vanishes. This is unchanged by translating $k$. Its zero set consists of dispersions odd after a translation.
+
+\textbf{Open question.} For every sequence with $n\to\infty$ and $P_n(z)/P_n^*\to1$, must $n^{3/5}\Delta(z)\to0$?
+
+\subt{Partial results submitted for review}
+We obtain the uniform scale $\Delta=O(n^{-3/5})$ for such sequences and the sharp reduction
+\[
+ P_n^*\sim(6/n)^{2/5}\max_{a,b,c} |F(a,b,c)|^2,\qquad
+ F=\int_{\R}\exp\!\left[\ii\left(\frac{x^5}5+\frac{a x^3}3+\frac{b x^2}2+cx\right)\right]\frac{\dd x}{2\pi}.
+\]
+The question is equivalent to asking whether every global maximum of the intensity $|F|^2$ occurs at $b=0$. We prove these maxima are finite in number, with negative definite Hessians. A positive answer would imply that every exact maximizing dispersion has $\Delta=0$ at all sufficiently large $n$.
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{peaks.png}
+\end{center}
+{\small Numerical slices through two certified local peaks. Global optimality remains open.}
+\page{2 \quad A fifth-order stationary point}
+The integral $F$ is a normalized swallowtail integral \cite{D}. We first describe how it enters the lattice problem. Write
+\[
+ U(k)=\frac{8\sin k-\sin2k}{6},\qquad
+ V(k)=\frac54-\frac43\cos k+\frac1{12}\cos2k,\qquad
+ W(k)=\frac{2\sin k-\sin2k}{3}.
+\]
+Then $1-U'=\frac23(1-\cos k)^2$, $V'=U$, and
+\[
+ k-U=k^5/30+O(k^7),\qquad
+ V=k^2/2+O(k^6),\qquad W=k^3/3+O(k^5).
+\]
+In particular the critical dispersion $p=-nU$ has hopping magnitude ratio $1/8$. Bhandari and Durganandini \cite{B1,B2} study the fronts of finite-range walks. In the complex hopping case they identify this critical ratio with imaginary relative hopping and a front of width proportional to time to the power $1/5$. Our objective optimizes arrival at an individual distant site over the full family, allowing the dispersion to vary with $n$.
+
+Put $\ep=(6/n)^{1/5}$ and for arbitrary real $a,b,c$ take
+\[
+ \Phi(k)=n(k-U(k))+a W(k)/\ep^3+b V(k)/\ep^2+c U(k)/\ep .
+\]
+An additive constant never affects probability. This choice enforces $\Phi^{(4)}(0)=0$. Its first three derivatives at zero are $c/\ep,b/\ep^2,2a/\ep^3$. The fifth derivative of the first term at zero is $4n$.
+
+\subt{Convergence with derivatives}
+For controls in compact sets,
+\[
+ \frac1{2\pi\ep}\int_{-\pi}^\pi\e^{\ii\Phi(k)}\dd k
+ \longrightarrow F(a,b,c)
+\]
+locally uniformly with the first two control derivatives. Translate the integration line by $\ii\ep$, using periodicity of the integrand, and write $k=\ep(x+\ii)$. On bounded $x$ the phase converges to the displayed quintic evaluated at $x+\ii$.
+
+To justify domination write $t=\ep x\in[-\pi,\pi]$. The imaginary part of $n(k-U)$ is bounded below by $c_0 x^4-C(1+x^2)$ with $c_0>0$, by expanding in $\ii\ep$ through order four. The first-order term uses $(1-\cos t)^2\ge c_1 t^4$ and the third derivative is $O(t^2)$. The imaginary parts of the other three terms are $O(1+x^2)$ together by the same expansion. Control derivatives give only polynomial factors, since $W,V,U$ vanish to orders $3,2,1$ at zero.
+\page{3 \quad Localization of competitive dispersions}
+Dominated convergence now proves Section 2. For the quintic, integrating on any horizontal line in the upper half-plane gives the same result and allows differentiation to all orders, due to quartic decay. Equality with the real improper integral follows by shifting a finite segment. On either closing vertical side at real part $\pm R$, the modulus at height $y$ is bounded by $\e^{-y R^4/2}$ for large $R$ and bounded heights, so the end contributions vanish.
+
+\subt{An oscillatory estimate used below}
+On a compact interval, consider a sequence of smooth phases converging with derivatives through order five. Suppose at each point some derivative of the limit of order $1$ through $4$ is nonzero. Then for frequency $\lambda\to\infty$ the unweighted integrals of their exponentials with phase multiplied by $\ii\lambda$ are $O(\lambda^{-1/4})$. Indeed partition into finitely many intervals on each of which one such derivative stays separated from zero. For first derivatives use integration by parts with the bounded second derivative. For order $j\ge2$ apply the van der Corput derivative estimate $O(\lambda^{-1/j})$. For completeness, at $j=2$ discard the interval $|f'|\le\lambda^{-1/2}$ of length $O(\lambda^{-1/2})$, then integrate by parts on both monotone pieces. Inductively discard $|f^{(j-1)}|\le\lambda^{-1/j}$ and apply the previous bound on the two remaining intervals after rescaling.
+
+Suppose along a sequence $n\to\infty$ that $P_n/\ep^2$ stays bounded away from zero. Let $N=\max(n,|z_1|,|z_2|)$ and pass to convergent subsequences of the normalized coefficients divided by $N$. The limiting phase derivative is a nonzero trigonometric polynomial of degree at most two. If it has no order-four zero, the estimate just given with frequency $N$ contradicts the assumed size.
+
+After a translation, a nonzero trigonometric polynomial of degree at most two with an order-four zero at zero is proportional to $(1-\cos k)^2$. Multiply by $\e^{2\ii k}$ and count the four roots at one. Its mean cannot vanish. Thus $n/N$ has positive limit and the phase divided by $n$ converges, up to constants, to $k-U(k)$.
+
+After one further translation tending to zero the fourth derivative of the phase vanishes exactly at zero by the nonzero limiting fifth derivative. The resulting phase is exactly of the form in Section 2 up to a constant. Indeed the two independent sine modes and the one cosine combination with zero fourth derivative span all remaining freedom. Moreover
+\[
+ \ep^2 a\to0,\qquad \ep^3 b\to0,\qquad \ep^4 c\to0
+\]
+by the normalized coefficient limits.
+\page{4 \quad Excluding escape in the control variables}
+We claim that the controls of Section 3 remain bounded. Otherwise set
+\[
+ \rho=\max(|a|^{1/2},|b|^{1/3},|c|^{1/4}),\qquad
+ (A,B,C)=(a/\rho^2,b/\rho^3,c/\rho^4)
+\]
+and take a subsequence with $\rho\to\infty$ and $(A,B,C)$ convergent. Then $\ep\rho\to0$. In the region $|k|\le K\ep\rho$ put $k=\ep\rho x$. By Taylor expansion, $\Phi(k)/\rho^5$ in the $x$ variable converges on $[-K,K]$ through five derivatives to a quintic of the form
+\[
+ x^5/5+A_\infty x^3/3+B_\infty x^2/2+C_\infty x .
+\]
+The largest absolute control is one, so the first four derivatives cannot vanish together. The estimate of Section 3 bounds the integral divided by $\ep$ on this part by $O_K(\rho(\rho^5)^{-1/4})=o(1)$.
+
+On the outer region $K\ep\rho\le |k|\le\pi$ the main positive derivative is at least $c_0\ep^{-5}k^4$ while the other derivatives of order one are together bounded in magnitude by
+\[
+ C_0\big(\rho^2 \ep^{-3} k^2+\rho^3\ep^{-2}|k|+\rho^4\ep^{-1}\big).
+\]
+Fix $K$ sufficiently large. The main term then dominates by at least a factor of two. Since $\Phi''$ is a trigonometric polynomial of degree two it gives a bounded number of monotonicity intervals for $\Phi'$. On each, integration by parts bounds the absolute integral by $2/\min|\Phi'|$. The outer contribution divided by $\ep$ is $O(\rho^{-4})$, proving the contradiction.
+
+The identical scaling for the canonical integral as $\rho\to\infty$ gives $F=O(\rho^{-1/4})$. Indeed use $x=\rho u$, the same normalized quintic on $[-K,K]$ and the monotone first derivative bound on both tails. Compactness gives uniformity by subsequences.
+
+\subt{Existence of the maxima}
+Thus $|F|^2$ has a global maximum, positive for instance by Section 8. Likewise at fixed positive $n$, $P_n$ vanishes as the hopping norm tends to infinity. Normalize by that norm as in Section 3. The limiting derivative now has mean zero, hence cannot have an order-four zero. The maximum is positive since a small nonzero first harmonic alone gives a nonzero term at order $n$ in the expansion. Both suprema are attained.
+\page{5 \quad What the global maximum would decide}
+Any fixed canonical maximizer gives a trial in Section 2 with $P_n/\ep^2$ tending to $\max|F|^2$. Conversely along any sequence of exact maxima, Sections 3 and 4 allow passage to a translated subsequence with bounded controls and then convergent controls. Its scaled value tends to the corresponding $|F|^2$. This proves the asymptotic formula in Section 1. The same reasoning shows that for every asymptotically optimal sequence all extracted control limits are canonical maximizers.
+
+\subt{The phase defect}
+For bounded controls write the two harmonics of $\Phi-nk$ as $u_j\cos(jk)+v_j\sin(jk)$. Then
+\[
+ u_1=-4b/(3\ep^2),\qquad u_2=b/(12\ep^2),\qquad
+ v_1=-4n/3+O(\ep^{-3}),\qquad v_2=n/6+O(\ep^{-3}).
+\]
+Translate $k$ by $\theta$ near zero so $u_1\cos\theta+v_1\sin\theta=0$. We have $\theta=-b\ep^3/6+O(\ep^5)$. The second cosine coefficient becomes
+\[
+ u_2\cos(2\theta)+v_2\sin(2\theta)=-b/(4\ep^2)+O(1).
+\]
+Since the first harmonic is then purely sine, the absolute second cosine coefficient divided by the second harmonic magnitude equals $\Delta$. Hence
+\[
+ \Delta=\ep^3 |b|/4+O(\ep^5).
+\]
+The limiting law for a subsequence with $b\to b_\infty$ is therefore $n^{3/5}\Delta\to6^{3/5}|b_\infty|/4$. Conversely every canonical maximizer can be held fixed to realize its law with asymptotically optimal probabilities. This gives the equivalence in Section 1.
+
+\subt{From asymptotic tuning to exact tuning}
+Both canonical and finite probabilities are invariant under $b\mapsto-b$ since reflecting the integration variable and conjugating the integrand achieves that change. Assume for the moment that every global canonical maximizer has $b=0$. By Sections 6 and 7 each has negative definite Hessian. In a small ball about such a point the scaled finite probability is therefore strictly concave for all sufficiently large $n$ by Section 2. The ball is invariant under the reflection. A finite global maximum in it must lie on $b=0$ by strict concavity. If infinitely many exact optima violated $\Delta=0$, we could extract a subsequence converging to one of these canonical maxima, contradicting this local property.
+\page{6 \quad A positive measure at an intensity peak}
+Write $P=x^5/5+a x^3/3+b x^2/2+c x$ for the canonical phase in the next two sections. Fix any nonzero local maximum of $|F|^2$. Normalize the complex moments using the upper contour from Section 3:
+\[
+ M(r)=\frac{1}{2\pi F}\int_{\R+\ii}r(x)\e^{\ii P(x)}\dd x,\qquad
+ H(r)=\Rea M(r)
+\]
+for real polynomials $r$. Then $M(1)=1$. Moving in any direction $q$ of degree at most three perturbs $P$ to $P+tq$ in the canonical family up to a phase factor. Thus
+\[
+ |M(\e^{\ii tq})|^2\le1
+\]
+for small real $t$, with the integral defining the left side by the same formula. Differentiation gives
+\[
+ \Ima M(q)=0,\qquad H(q^2)-H(q)^2\ge0 .
+\]
+Integration by parts on the same contour gives $M(P'r)=\ii M(r')$. In particular $\Ima M(x^4)=0$, since $P'$ is monic and $M(P')=0$. We conclude that
+\[
+ H(P'r)=0\qquad (\deg r\le5).
+\]
+
+\subt{Finite spectral representation}
+On the real quotient algebra $\R[x]/(P')$ take the symmetric bilinear form $H(uv)$ using representatives of degree at most three. By the displayed identity the value is unchanged if the product is first reduced modulo $P'$. The form is positive semidefinite. Multiplication by $x$ is symmetric for this form by the same reduction, since the resulting triple products have degree at most seven. It therefore preserves the nullspace, using Cauchy--Schwarz for the semidefinite form.
+
+On the resulting positive definite quotient, multiplication by $x$ is a self-adjoint operator $X$ with $P'(X)=0$. Apply the spectral theorem at the vector represented by $1$, whose squared norm is one. We obtain distinct real roots $r_j$ of $P'$ with positive weights $w_j$ summing to one and
+\[
+ H(v)=\sum_{j=1}^m w_j v(r_j)\qquad (\deg v\le9),\qquad 1\le m\le4.
+\]
+Indeed the equality holds on the first four monomials by the action of $X$. Polynomial division extends it through degree nine using the identity above. All moments here are taken on the shifted contour, so no ordinary convergence of high moments along the real line is presumed.
+\page{7 \quad Ruling out a flat maximum}
+\subt{At most two atoms}
+Suppose $m\le2$. Take a monic real quadratic $q$ vanishing on the support. Then $M(q)=M(q^2)=0$ by the imaginary moment identities and the representation of $H$. We also have $H(q^4)=0$. Along the single perturbation $tq$ the cubic coefficient of the intensity must vanish, or one sign improves the value. Thus $\Ima M(q^3)=0$.
+
+Now perturb by $tq+\lambda t^2 x$ for fixed real $\lambda$. Since $M(qx)=0$, direct expansion gives
+\[
+ |M(\e^{\ii(tq+\lambda t^2 x)})|^2
+ =1+t^4\left[\lambda\,\Ima M(q^2x)-
+ \lambda^2\big(H(x^2)-H(x)^2\big)\right]+O(t^5).
+\]
+For the linear-in-$\lambda$ term use $q^2 x=xP'+r$ with $\deg r\le4$. Then $\Ima M(q^2x)=1$ by integration by parts. Any sufficiently small positive $\lambda$ gives a contradiction.
+
+\subt{Three atoms}
+Suppose $m=3$. Set $q=\prod_{j=1}^3(x-r_j)$, so $P'=(x-d)q$ with real $d$. Again $M(q)=0$ and $H(q^2)=0$ imply $\Ima M(q^3)=0$ by the necessary cubic condition. But
+\[
+ q^3=P' R+q(d)^2q,\qquad R(x)=\frac{q(x)^2-q(d)^2}{x-d},
+ \qquad \Ima M(q^3)=H(R').
+\]
+At a support point $r_j\ne d$ one has $R'(r_j)=q(d)^2/(r_j-d)^2$. If $d$ is a support point, $R'(d)=q'(d)^2>0$. Thus $H(R')>0$ in both cases, a contradiction.
+
+\subt{Consequences}
+Every nonzero local maximum has four distinct stationary points of the phase, all real. Every nonconstant variation of degree at most three has strictly positive variance in the representing measure, since it cannot take one common value at all four points. Hence the intensity Hessian in the three controls is negative definite. Global maxima are isolated and form a compact set by Section 4, so there are only finitely many.
+\page{8 \quad Checkable local optima and a cutoff}
+The verifier in Section 9 certifies three local maxima within coordinate radius $10^{-10}$ of the centers in \texttt{peaks.json}. The first necessarily has $b=0$ because its box is reflection invariant and the stationary point is unique there. The other two have partners at negative $b$.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$a$ near & $b$ near & $c$ near & Certified interval for $|F|^2$ \\
+\midrule
+$-3.393013$ & $0$ & $1.223147$ & $(0.386309764985,0.386309764986)$ \\
+$-4.682895$ & $1.610526$ & $1.328194$ & $(0.294256717795,0.294256717796)$ \\
+$-5.365045$ & $2.672691$ & $1.199706$ & $(0.267149748020,0.267149748021)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The examples show that local maximality by itself does not imply phase symmetry.
+
+\subt{An explicit bounded search region}
+At any global maximum write $D$ for the diameter of the four roots of $P'$. For real $x$, at least one extreme root has distance at least $D/2$ from $x$. Writing $d(x)$ for the distance to the nearest root gives
+\[
+ |P'(x)|\ge(D/2)d(x)^3 .
+\]
+The set where $|P'|\le16$ is therefore covered by four intervals of total length at most $8(32/D)^{1/3}$. Its complement splits into at most eight intervals on which $P'$ is monotone and bounded away from zero by 16, since $P''$ has at most three real zeros. Integration by parts gives absolute integral at most $2/16$ on each. It follows that
+\[
+ 2\pi|F|\le 8(32/D)^{1/3}+1 .
+\]
+For $D\ge800$ this contradicts the first certified value. Thus the search for a global maximizer may be restricted to
+\[
+ P'(x)=\prod_{j=1}^4(x-r_j),\qquad
+ r_1<r_2<r_3<r_4,\quad\sum r_j=0,\quad r_4-r_1<800 .
+\]
+Here $b=0$ is exactly the case of a symmetric root set. This cutoff is deliberately coarse. We have no exhaustive comparison on the bounded region. The local verifier has smaller input limits than the region, stated next.
+\page{9 \quad Interval verification}
+For $|a|<6$, $|b|,|c|<3$, moments through order six give the gradient and Hessian of $|F|^2$. Evaluate $z^j\e^{\ii P(z)}$ on the line $z=x+\ii/4$ with trapezoidal step $h=1/128$ and $|x|\le8$. On any line of height $u\in[1/8,3/8]$, $r=|x|$, direct expansion gives
+\[
+ -\Ima P(x+\ii u)\le u(-r^4+9r^2+6).
+\]
+Indeed the positive quadratic and linear bounds inside the parentheses are $(6+2u^2)r^2$ and $3r$, and $3r\le1.5(r^2+1)$. The constant from the other controls is bounded by $3+2u^2$. Thus on $r\le6$ the modulus with the polynomial factor is at most $7^6\e^{10}$. For $r\ge6$ it is bounded by $(r+1)^6 \e^{-0.09r^4}$, with logarithmic derivative below $-1$. Every such line has absolute integral below $10^{11}$.
+
+By translating up or down by $1/8$ from the quadrature line, the Fourier transform in frequency $\xi$ is bounded by $10^{11}\e^{-2\pi|\xi|/8}$. Poisson summation, valid by rapid decay with derivatives, bounds the infinite trapezoidal error by $2\cdot10^{11}/(\e^{32\pi}-1)$. The two omitted tails contribute less than $10^{-120}$ by integrating the decreasing bound from eight. After division by $2\pi$ the checker adds an error of $10^{-29}$ to each real and imaginary component, including for interval inputs.
+
+\subt{Certifying a stationary point}
+Write $J$ for the intensity Hessian at the box center, $H$ for an enclosure throughout the box, and $d$ for the center gradient. With $A=J^{-1}$, radius $r$ and $E=I-AH$, check
+\[
+ |(Ad)_i|+r\sum_j|E_{ij}|<r\quad\text{for every }i .
+\]
+This proves contraction and inclusion for the map subtracting the inverse-center-Hessian times the gradient. The checker verifies negative definiteness throughout by the leading principal minors. The maximum in the box lies between the value at the center and that value plus $r\sum_i|d_i|$ by concavity.
+
+{\small
+\begin{thebibliography}{9}
+\bibitem{B1} H. Bhandari and P. Durganandini. \emph{Light-cone and local front dynamics of a single particle extended quantum walk}. \href{https://arxiv.org/abs/1903.07838}{arXiv:1903.07838}.
+\bibitem{B2} H. Bhandari and P. Durganandini. \emph{Long time dynamics of a single particle extended quantum walk on a one dimensional lattice with complex hoppings. A generalized hydrodynamic description}. \href{https://arxiv.org/abs/2101.11240v2}{arXiv:2101.11240v2}.
+\bibitem{D} NIST Digital Library of Mathematical Functions. \href{https://dlmf.nist.gov/36.2}{Section 36.2}, Eqs.~36.2.1 and 36.2.4 with $K=3$.
+\end{thebibliography}}
+\end{document}

@@ -1,0 +1,19 @@
+center divided by 10^15 [-3393013304375327, 0, 1223147286689948] intensity times 10^12 386309764985 386309764986
+center divided by 10^15 [-4682895185731643, 1610526109981161, 1328194390530982] intensity times 10^12 294256717795 294256717796
+center divided by 10^15 [-5365044877966932, 2672690776220334, 1199705857185015] intensity times 10^12 267149748020 267149748021
+ray intensity 0.386309765, predicted scaled defect 0.000000
+80 scaled probability 0.291394 defect 0.000000
+640 scaled probability 0.351613 defect 0.000000
+5120 scaled probability 0.375461 defect 0.000000
+40960 scaled probability 0.382851 defect 0.000000
+ray intensity 0.294256718, predicted scaled defect 0.402632
+80 scaled probability 0.100974 defect 0.394563
+640 scaled probability 0.148289 defect 0.400179
+5120 scaled probability 0.243396 defect 0.402048
+40960 scaled probability 0.281160 defect 0.402509
+ray intensity 0.267149748, predicted scaled defect 0.668173
+80 scaled probability 0.181301 defect 0.643838
+640 scaled probability 0.117997 defect 0.661561
+5120 scaled probability 0.171377 defect 0.666648
+40960 scaled probability 0.239688 defect 0.667855
+32 bad certificates rejected

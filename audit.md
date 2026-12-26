@@ -1,0 +1,8 @@
+# Audit and limitations
+
+- The complex coefficients absorb the time and the sign of the Hamiltonian. Momentum translation changes the amplitude by an overall phase. The relative hopping phase is invariant. A vanishing harmonic can be translated to an odd dispersion, consistent with the zero-defect convention.
+- The escape analysis allows arbitrarily large hopping magnitudes. An order-four zero of the normalized derivative forces nonzero mean and the unique critical shape up to translation. At the next scale a separate oscillatory estimate excludes growing normalized controls.
+- High moments in the curvature argument use a shifted contour throughout. The real moment functional needs positivity only on squares through degree three. The degree-nine identity comes from the monic quartic integration by parts. The case of a repeated fourth root was included in the three-atom test.
+- An independent agent reviewed the full argument and separately evaluated all three peaks at 43-digit working precision by the two rotated rays. The two directions have arguments π/10 and 9π/10. Both give the same fifth-order exponential damping.
+- The local verifier uses a uniform quadrature bound and tests negative definiteness on each whole box. A separate numerical run integrates along the rotated rays, checks gradients and Hessians, and computes finite lattice amplitudes by two methods. The finite Fourier grid and truncated Bessel sums have no certified tail bounds here.
+- The existence of asymmetric local maxima makes local symmetry tests insufficient. The diameter cutoff bounds the remaining region but the local verifier covers a restricted parameter range. An exhaustive search of the full region has not been made.
